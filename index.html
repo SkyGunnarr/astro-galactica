@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Astro Galactica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Astro Galactica">
+<meta name="theme-color" content="#04050c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --band: 0px; --amber: #e8a84a; --cream: #e9e6df; --mint: #8ccf74; }
+  html, body { margin: 0; height: 100%; background: #04050c; overflow: hidden; position: fixed; inset: 0; width: 100%; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; font-family: "DIN Alternate", Bahnschrift, -apple-system, sans-serif; color: var(--cream); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #safe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .btn { position: fixed; display: none; align-items: center; justify-content: center; border: 0; margin: 0; padding: 0; touch-action: none; font: inherit; color: var(--cream); background: rgba(14, 19, 25, .72); box-shadow: inset 0 0 0 1.5px rgba(200, 210, 220, .28); -webkit-appearance: none; }
+  .btn.on { display: flex; }
+  #back { left: calc(env(safe-area-inset-left) + 14px); top: calc(env(safe-area-inset-top) + 10px); height: 44px; padding: 0 18px; border-radius: 22px; font-size: 17px; }
+  #pause { left: calc(env(safe-area-inset-left) + 18px); bottom: calc(env(safe-area-inset-bottom) + 14px); width: 56px; height: 56px; border-radius: 50%; }
+  #pause::before { content: ""; width: 14px; height: 18px; border-left: 5px solid var(--cream); border-right: 5px solid var(--cream); box-sizing: border-box; }
+  #mega { right: calc(env(safe-area-inset-right) + 18px); bottom: calc(env(safe-area-inset-bottom) + 14px); width: 92px; height: 92px; border-radius: 50%; font-size: 19px; letter-spacing: .06em; opacity: .75; background: radial-gradient(closest-side, #10161d 83%, transparent 84%), conic-gradient(#5fb8ff var(--k, 0%), rgba(150, 170, 190, .22) 0); box-shadow: none; }
+  #mega.ready { opacity: 1; color: #04050c; background: radial-gradient(closest-side, #d8f0ff, #5fb8ff 83%, transparent 84%), conic-gradient(#fff 100%, #fff 0); animation: beat 1s infinite alternate; }
+  .roomy #mega { bottom: calc(env(safe-area-inset-bottom) + max(8px, (var(--band) - 104px) / 2)); width: 104px; height: 104px; }
+  .roomy #pause { bottom: calc(env(safe-area-inset-bottom) + max(8px, (var(--band) - 60px) / 2)); width: 60px; height: 60px; }
+  #hint { position: fixed; left: 90px; right: 134px; bottom: calc(env(safe-area-inset-bottom) + max(24px, var(--band) / 2 - 20px)); text-align: center; font-size: 16px; line-height: 20px; opacity: 0; transition: opacity .5s; pointer-events: none; text-shadow: 0 1px 4px #000; }
+  .roomy #hint.on { opacity: .9; }
+  @keyframes beat { from { box-shadow: 0 0 8px rgba(95, 184, 255, .5); } to { box-shadow: 0 0 30px rgba(140, 210, 255, .95); } }
+  @media (prefers-reduced-motion: reduce) { #mega.ready { animation: none; box-shadow: 0 0 20px rgba(140, 210, 255, .8); } }
+  #load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #04050c; transition: opacity .5s; padding: 24px; text-align: center; }
+  #load.gone { opacity: 0; pointer-events: none; }
+  #load h1 { margin: 0; font-size: 34px; letter-spacing: .05em; font-weight: 700; }
+  #say { margin: 0; font-size: 16px; color: #a4aeb6; max-width: 320px; }
+  #bar { width: 200px; height: 5px; background: #232b34; } #fill { width: 0; height: 100%; background: var(--amber); transition: width .25s; }
+  #again { position: static; height: 48px; padding: 0 26px; border-radius: 24px; font-size: 17px; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="safe"></div>
+<button id="back" class="btn" type="button"></button>
+<button id="pause" class="btn" type="button" aria-label="Pause"></button>
+<button id="mega" class="btn" type="button">MEGA</button>
+<div id="hint">Drag anywhere<br>to fly</div>
+<div id="load"><h1>ASTRO GALACTICA</h1><p id="say">Preparing the ships</p><div id="bar"><div id="fill"></div></div><button id="again" class="btn" type="button">Try again</button></div>
+<script src="game.js"></script>
+<script src="audio.js"></script>
+<script src="platform.js"></script>
+<script src="sw.js"></script>
+</body>
+</html>
